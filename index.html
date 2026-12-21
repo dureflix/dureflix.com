@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
@@ -15,17 +15,22 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Times New Roman"', 'Libre Baskerville', 'Times', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
       }
     };
   </script>
   <style>
-    body { top: 0 !important; position: static !important; font-family: "Times New Roman", "Libre Baskerville", Times, serif; }
-    .brand-title { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-
+    body {
+      top: 0 !important;
+      position: static !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .glass-header {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
     .goog-te-banner-frame.skiptranslate,
     .goog-te-gadget-icon,
     #google_translate_element,
@@ -43,28 +48,31 @@
     }
     .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
 
-    .photo-glow {
-      box-shadow: 0 0 24px -4px rgba(147, 51, 234, 0.34), 0 0 8px -2px rgba(168, 85, 247, 0.25);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    .soft-glow {
+      box-shadow: 0 6px 22px -6px rgba(168, 85, 247, 0.2);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .photo-glow:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 34px -2px rgba(147, 51, 234, 0.52), 0 0 14px 0 rgba(192, 132, 252, 0.35);
+    .soft-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px -6px rgba(168, 85, 247, 0.3);
     }
-    html.dark .photo-glow {
-      box-shadow: 0 0 28px -3px rgba(168, 85, 247, 0.45), 0 0 10px -2px rgba(126, 34, 206, 0.4);
+    html.dark .soft-glow {
+      box-shadow: 0 8px 24px -6px rgba(168, 85, 247, 0.22);
     }
-    html.dark .photo-glow:hover {
-      box-shadow: 0 0 42px 0 rgba(192, 132, 252, 0.62), 0 0 18px 2px rgba(147, 51, 234, 0.5);
+    html.dark .soft-glow:hover {
+      box-shadow: 0 12px 30px -4px rgba(168, 85, 247, 0.34);
+    }
+    .subtle-border {
+      border: 1px solid rgba(168, 85, 247, 0.3);
     }
   </style>
 </head>
 <body class="bg-purple-50/70 text-slate-900 dark:bg-slate-950 dark:text-purple-50 antialiased transition-colors">
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur border-b border-purple-200/80 dark:border-purple-900/60">
+  <header class="sticky top-0 z-30 glass-header bg-white/85 dark:bg-slate-950/85 subtle-border border-x-0 border-t-0">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="brand-title font-extrabold text-xl tracking-tight flex items-center gap-2.5">
+      <a href="#top" class="font-bold text-xl tracking-tight flex items-center gap-2.5 shrink-0">
         <span class="w-8 h-8 rounded-lg bg-purple-700 text-white flex items-center justify-center text-sm shadow-sm">
           <i class="fa-solid fa-camera-retro"></i>
         </span>
@@ -77,14 +85,14 @@
         <a href="#collab" class="hover:text-purple-700 dark:hover:text-purple-300">Collab</a>
       </nav>
 
-      <div class="flex items-center gap-2 relative">
+      <div class="flex items-center gap-2 relative shrink-0">
         <!-- Language Switcher -->
         <div class="relative">
-          <button id="langBtn" type="button" aria-label="Change language" class="px-3 py-1.5 rounded-lg border border-purple-200 dark:border-purple-800 text-xs font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500 flex items-center gap-1.5">
+          <button id="langBtn" type="button" aria-label="Change language" class="px-3 py-1.5 rounded-lg subtle-border text-xs font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500 flex items-center gap-1.5">
             <i class="fa-solid fa-globe text-purple-700 dark:text-purple-300"></i>
             <span id="langCode">EN</span>
           </button>
-          <div id="langMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 shadow-xl p-1.5 z-50">
+          <div id="langMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-slate-900 subtle-border shadow-xl p-1.5 z-50">
             <button type="button" onclick="setLanguage('en')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
               <span>English</span><span class="text-slate-400">EN</span>
             </button>
@@ -113,7 +121,7 @@
           <div id="google_translate_element" class="hidden"></div>
         </div>
 
-        <button id="themeBtn" type="button" aria-label="Toggle theme" class="px-3 py-1.5 rounded-lg border border-purple-200 dark:border-purple-800 text-xs font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500">
+        <button id="themeBtn" type="button" aria-label="Toggle theme" class="px-3 py-1.5 rounded-lg subtle-border text-xs font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500">
           <i id="themeIcon" class="fa-solid fa-sun"></i>
         </button>
 
@@ -121,76 +129,78 @@
           id="headerAvatar"
           src="./assets/74152_20.png"
           alt="Dureflix"
-          class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-purple-500/90 shadow-[0_0_16px_rgba(168,85,247,0.6)] shrink-0 bg-purple-200 dark:bg-purple-900"
+          class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-purple-500/70 shrink-0 bg-purple-200 dark:bg-purple-900"
         />
       </div>
     </div>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-4 py-10 space-y-16">
+  <main id="top" class="max-w-5xl mx-auto px-4 pt-6 pb-14 space-y-12">
 
     <!-- Hero -->
-    <section class="bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-900/60 rounded-3xl p-7 sm:p-10 photo-glow">
+    <section class="scroll-mt-24 bg-white dark:bg-slate-900 subtle-border rounded-3xl p-6 sm:p-10 soft-glow">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-4">
         <i class="fa-solid fa-images"></i> Auto-Synced Photo Feed
       </div>
-      <h1 class="brand-title text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-purple-950 dark:text-white">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-purple-950 dark:text-white">
         Dureflix
       </h1>
-      <p class="mt-4 text-slate-600 dark:text-purple-200/80 max-w-2xl text-base leading-relaxed">
+      <p class="mt-3 text-slate-600 dark:text-purple-200/80 max-w-2xl text-base leading-relaxed">
         An independent community dedicated to Dure Fishan Saleem. Stay connected with us. 😊💜
       </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="#gallery" class="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold shadow-sm">
+      <div class="mt-6 space-y-2.5">
+        <a href="#gallery" class="block w-full text-center px-5 py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold shadow-sm">
           Browse Gallery
         </a>
-        <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-900 text-sm font-semibold inline-flex items-center gap-2">
-          <i class="fa-brands fa-facebook"></i> Facebook
-        </a>
-        <a href="#collab" class="px-5 py-2.5 rounded-xl border border-purple-300 dark:border-purple-700 text-purple-900 dark:text-purple-100 hover:border-purple-600 text-sm font-semibold">
-          Collab & Promotion
-        </a>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-900 text-sm font-semibold inline-flex items-center justify-center gap-2">
+            <i class="fa-brands fa-facebook"></i> Facebook
+          </a>
+          <a href="#collab" class="px-4 py-2.5 rounded-xl subtle-border text-purple-900 dark:text-purple-100 hover:border-purple-500 text-sm font-semibold inline-flex items-center justify-center">
+            Collab & Promotion
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- Dynamic Photo Gallery -->
-    <section id="gallery" class="space-y-6">
+    <section id="gallery" class="scroll-mt-24 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="brand-title text-2xl font-bold text-purple-950 dark:text-white flex items-center gap-2.5">
+          <h2 class="text-2xl font-bold text-purple-950 dark:text-white flex items-center gap-2.5">
             <span>Photo Gallery</span>
-            <span id="photoCount" class="text-xs font-mono px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">0</span>
+            <span id="photoCount" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">0</span>
           </h2>
           <p id="syncStatus" class="hidden text-sm text-slate-500 dark:text-purple-300/70">Syncing directly from GitHub assets/ folder...</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <input id="searchInput" type="search" placeholder="Search filename..." class="px-3.5 py-1.5 rounded-full text-xs bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 outline-none focus:border-purple-600" />
+          <input id="searchInput" type="search" placeholder="Search filename..." class="px-3.5 py-1.5 rounded-full text-xs bg-white dark:bg-slate-900 subtle-border outline-none focus:border-purple-500" />
           <button id="refreshBtn" type="button" onclick="loadAssets(true)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-900">
             <i class="fa-solid fa-rotate"></i> Sync
           </button>
         </div>
       </div>
 
-      <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="photoGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5"></div>
     </section>
 
     <!-- Quick Caption -->
-    <section id="captions" class="bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-900/60 rounded-3xl p-6 sm:p-8 space-y-4 photo-glow">
+    <section id="captions" class="scroll-mt-24 bg-white dark:bg-slate-900 subtle-border rounded-3xl p-6 sm:p-8 space-y-4 soft-glow">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <h2 class="brand-title text-xl font-bold text-purple-950 dark:text-white">Quick Caption</h2>
-        <button type="button" onclick="copyCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold">
-          <i class="fa-regular fa-copy mr-1"></i> Copy Pack
+        <h2 class="text-xl font-bold text-purple-950 dark:text-white">Quick Caption</h2>
+        <button id="copyCaptionBtn" type="button" onclick="copyCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <i class="fa-regular fa-copy"></i> <span id="copyCaptionLabel">Copy Pack</span>
         </button>
       </div>
-      <textarea id="captionBox" rows="2" class="w-full rounded-2xl border border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-slate-950 p-4 text-sm outline-none focus:border-purple-600 text-left">Follow Dureflix. Keep us in your prayers. #DureFishan #Durefishansaleem</textarea>
+      <div id="captionText" class="w-full rounded-2xl subtle-border bg-purple-50/50 dark:bg-slate-950 p-4 text-sm text-slate-800 dark:text-purple-100 select-all leading-relaxed">Follow Dureflix. Keep us in your prayers. #DureFishan #Durefishansaleem</div>
     </section>
 
     <!-- Collab Form -->
-    <section id="collab" class="bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-900/60 rounded-3xl p-6 sm:p-8 space-y-5 photo-glow">
+    <section id="collab" class="scroll-mt-24 bg-white dark:bg-slate-900 subtle-border rounded-3xl p-6 sm:p-8 space-y-5 soft-glow">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 class="brand-title text-xl font-bold text-purple-950 dark:text-white mb-1">Collab & Page Inquiry</h2>
+          <h2 class="text-xl font-bold text-purple-950 dark:text-white mb-1">Collab & Page Inquiry</h2>
           <p class="text-sm text-slate-500 dark:text-purple-300/70">Reach out for photo feature requests, promotions, or page growth collaborations.</p>
         </div>
         <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold inline-flex items-center gap-2 shrink-0">
@@ -198,9 +208,9 @@
         </a>
       </div>
       <form id="collabForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="text" required placeholder="Your name or page name" class="rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-600" />
-        <input type="text" required placeholder="Facebook / Instagram link" class="rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-600" />
-        <textarea rows="3" required placeholder="Tell us about your collaboration idea..." class="sm:col-span-2 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-600"></textarea>
+        <input type="text" required placeholder="Your name or page name" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
+        <input type="text" required placeholder="Facebook / Instagram link" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
+        <textarea rows="3" required placeholder="Tell us about your collaboration idea..." class="sm:col-span-2 rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500 resize-none"></textarea>
         <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-sm">
           Send Request
         </button>
@@ -211,16 +221,24 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 items-center justify-center" onclick="closeLightbox()">
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 glass-header p-4 items-center justify-center" onclick="closeLightbox()">
     <div class="relative max-w-2xl w-full space-y-3" onclick="event.stopPropagation()">
-      <button type="button" onclick="closeLightbox()" class="absolute -top-11 right-0 text-white text-2xl hover:text-purple-300">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <img id="lightboxImg" src="" alt="" class="w-full max-h-[72vh] object-contain rounded-2xl photo-glow mx-auto" />
-      <div class="bg-slate-900/95 border border-purple-800/70 rounded-2xl p-3.5 space-y-2">
+      <div class="flex items-center justify-end gap-2">
+        <a id="lightboxDownload" href="#" download class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-xs font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-download"></i> Download
+        </a>
+        <button id="lightboxCopyLinkBtn" type="button" onclick="copyActivePhotoLink()" class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-xs font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5">
+          <i class="fa-regular fa-copy"></i> <span id="lightboxCopyLabel">Copy Link</span>
+        </button>
+        <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-white text-sm hover:text-purple-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-contain rounded-2xl soft-glow mx-auto" />
+      <div class="bg-slate-900/95 subtle-border rounded-2xl p-3.5 space-y-2">
         <p id="lightboxTitle" class="text-sm font-semibold text-purple-200"></p>
         <div class="flex gap-2">
-          <input id="lightboxCaptionInput" type="text" placeholder="Write your caption for this photo..." class="flex-1 rounded-xl bg-slate-950 border border-purple-800/80 px-3.5 py-2 text-sm text-white outline-none focus:border-purple-500" />
+          <input id="lightboxCaptionInput" type="text" placeholder="Write your caption for this photo..." class="flex-1 rounded-xl bg-slate-950 subtle-border px-3.5 py-2 text-sm text-white outline-none focus:border-purple-500" />
           <button id="saveCaptionBtn" type="button" onclick="savePhotoCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold shrink-0">
             Save
           </button>
@@ -242,6 +260,7 @@
     let allPhotos = [];
     let searchQuery = '';
     let activePhotoName = '';
+    let activePhotoUrl = '';
     let memoryCaptions = {};
 
     function getSavedCaptions() {
@@ -265,6 +284,14 @@
     function isAvatarFile(filename) {
       const lower = filename.toLowerCase();
       return lower.includes('avatar') || AVATAR_NAMES.includes(lower);
+    }
+
+    function toAbsoluteUrl(url) {
+      try {
+        return new URL(url, window.location.href).href;
+      } catch {
+        return url;
+      }
     }
 
     function applyFallbackGallery(statusMessage) {
@@ -322,9 +349,9 @@
 
       if (!filtered.length) {
         grid.innerHTML = `
-          <div class="col-span-full bg-white dark:bg-slate-900 border border-dashed border-purple-300 dark:border-purple-800 rounded-2xl p-10 text-center space-y-2 photo-glow">
+          <div class="col-span-full bg-white dark:bg-slate-900 subtle-border rounded-2xl p-10 text-center space-y-2 soft-glow">
             <i class="fa-regular fa-images text-3xl text-purple-600"></i>
-            <p class="brand-title font-semibold text-purple-950 dark:text-white">No photos found in assets/</p>
+            <p class="font-semibold text-purple-950 dark:text-white">No photos found in assets/</p>
             <p class="text-xs text-slate-500 dark:text-purple-300/70">Upload any photo to your GitHub assets/ folder—it will appear here automatically.</p>
           </div>
         `;
@@ -335,7 +362,7 @@
         const safeUrl = p.url.replace(/'/g, "\\'");
         const safeName = p.name.replace(/'/g, "\\'");
         return `
-          <div data-card-name="${p.name}" onclick="openLightbox('${safeUrl}', '${safeName}')" class="cursor-pointer rounded-2xl overflow-hidden border border-purple-300/70 dark:border-purple-500/40 bg-purple-950/20 photo-glow">
+          <div data-card-name="${p.name}" onclick="openLightbox('${safeUrl}', '${safeName}')" class="cursor-pointer rounded-2xl overflow-hidden subtle-border bg-purple-950/20 soft-glow relative group">
             <div class="aspect-[4/5] overflow-hidden">
               <img
                 src="${p.url}"
@@ -345,19 +372,53 @@
                 class="w-full h-full object-cover object-top"
               />
             </div>
+            <div class="absolute top-2 right-2 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" onclick="event.stopPropagation()">
+              <button type="button" title="Copy link" aria-label="Copy link" onclick="copyPhotoLink('${safeUrl}', this)" class="w-7 h-7 rounded-lg bg-slate-950/75 hover:bg-purple-700 text-white text-[11px] flex items-center justify-center backdrop-blur-sm">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+              <a href="${p.url}" download="${p.name}" title="Download" aria-label="Download" class="w-7 h-7 rounded-lg bg-slate-950/75 hover:bg-purple-700 text-white text-[11px] flex items-center justify-center backdrop-blur-sm">
+                <i class="fa-solid fa-download"></i>
+              </a>
+            </div>
           </div>
         `;
       }).join('');
     }
 
+    function copyPhotoLink(url, btn) {
+      const fullUrl = toAbsoluteUrl(url);
+      navigator.clipboard?.writeText(fullUrl);
+      if (btn) {
+        const icon = btn.querySelector('i');
+        if (icon) {
+          icon.className = 'fa-solid fa-check';
+          setTimeout(() => { icon.className = 'fa-regular fa-copy'; }, 1400);
+        }
+      }
+    }
+
+    function copyActivePhotoLink() {
+      if (!activePhotoUrl) return;
+      navigator.clipboard?.writeText(toAbsoluteUrl(activePhotoUrl));
+      const label = document.getElementById('lightboxCopyLabel');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = 'Copy Link'; }, 1500);
+    }
+
     function openLightbox(src, name) {
       activePhotoName = name;
+      activePhotoUrl = src;
       const saved = getSavedCaptions();
       const cap = saved[name] || '';
+
+      const dl = document.getElementById('lightboxDownload');
+      dl.href = src;
+      dl.setAttribute('download', name);
 
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxTitle').textContent = cap || 'Dureflix';
       document.getElementById('lightboxCaptionInput').value = cap;
+      document.getElementById('lightboxCopyLabel').textContent = 'Copy Link';
 
       const status = document.getElementById('saveStatus');
       status.textContent = '';
@@ -396,9 +457,11 @@
     });
 
     function copyCaption() {
-      const box = document.getElementById('captionBox');
-      navigator.clipboard?.writeText(box.value);
-      box.select();
+      const text = document.getElementById('captionText').textContent.trim();
+      navigator.clipboard?.writeText(text);
+      const label = document.getElementById('copyCaptionLabel');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = 'Copy Pack'; }, 1600);
     }
 
     document.getElementById('themeBtn').addEventListener('click', () => {
