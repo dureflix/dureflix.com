@@ -222,6 +222,7 @@
     const REPO_NAME = 'dureflix.com';
     const ASSETS_PATH = 'assets';
     const AVATAR_NAMES = ['dureflix-avatar.png', 'dureflix-avatar.jpg', '74152_20.png'];
+    const FALLBACK_GALLERY = ['IMG_20261218_202356.png', 'IMG_20261221_123304.png'];
     const IMG_EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
     const CAPTION_STORAGE_KEY = 'dureflix_photo_captions_v1';
 
@@ -258,6 +259,22 @@
       return lower.includes('avatar') || AVATAR_NAMES.includes(lower);
     }
 
+    function applyFallbackGallery(statusMessage) {
+      allPhotos = FALLBACK_GALLERY.slice().reverse().map(name => {
+        const cat = detectCategory(name);
+        return {
+          name,
+          title: formatTitle(name),
+          cat,
+          tag: cat === 'dar-e-nijaat' ? 'Dar-e-Nijaat' : 'Portraits',
+          url: `./${ASSETS_PATH}/${name}`,
+          fallback: true
+        };
+      });
+      document.getElementById('syncStatus').textContent = statusMessage;
+      renderPhotos();
+    }
+
     async function loadAssets(force = false) {
       const statusEl = document.getElementById('syncStatus');
       const grid = document.getElementById('photoGrid');
@@ -292,15 +309,15 @@
               title: formatTitle(f.name),
               cat,
               tag: cat === 'dar-e-nijaat' ? 'Dar-e-Nijaat' : 'Portraits',
-              url: f.download_url || `./${ASSETS_PATH}/${f.name}`
+              url: f.download_url || `./${ASSETS_PATH}/${f.name}`,
+              fallback: false
             };
           });
 
         statusEl.textContent = `Synced ${allPhotos.length} photo(s) from GitHub assets/`;
         renderPhotos();
       } catch (err) {
-        statusEl.textContent = 'Could not sync GitHub API right now. Upload photos to assets/ and tap Sync.';
-        renderPhotos();
+        applyFallbackGallery('GitHub API rate-limited — showing direct photos from assets/.');
       }
     }
 
@@ -332,12 +349,13 @@
         const safeName = p.name.replace(/'/g, "\\'");
         const safeTitle = p.title.replace(/'/g, "\\'");
         return `
-          <div onclick="openLightbox('${safeUrl}', '${safeName}', '${safeTitle}')" class="cursor-pointer group bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-900/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+          <div data-card-name="${p.name}" onclick="openLightbox('${safeUrl}', '${safeName}', '${safeTitle}')" class="cursor-pointer group bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-900/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
             <div class="aspect-[4/5] bg-purple-100 dark:bg-purple-950/60 overflow-hidden relative">
               <img
                 src="${p.url}"
                 alt="${p.title}"
                 loading="lazy"
+                onerror="this.closest('[data-card-name]')?.remove()"
                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
               />
             </div>
