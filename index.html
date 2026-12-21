@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
@@ -15,8 +15,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['"Times New Roman"', 'Libre Baskerville', 'Times', 'serif'],
             mono: ['JetBrains Mono', 'monospace'],
           }
         }
@@ -24,7 +23,9 @@
     };
   </script>
   <style>
-    body { top: 0 !important; position: static !important; }
+    body { top: 0 !important; position: static !important; font-family: "Times New Roman", "Libre Baskerville", Times, serif; }
+    .brand-title { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
     .goog-te-banner-frame.skiptranslate,
     .goog-te-gadget-icon,
     #google_translate_element,
@@ -63,7 +64,7 @@
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur border-b border-purple-200/80 dark:border-purple-900/60">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="font-display font-bold text-xl tracking-tight flex items-center gap-2.5">
+      <a href="#top" class="brand-title font-extrabold text-xl tracking-tight flex items-center gap-2.5">
         <span class="w-8 h-8 rounded-lg bg-purple-700 text-white flex items-center justify-center text-sm shadow-sm">
           <i class="fa-solid fa-camera-retro"></i>
         </span>
@@ -79,34 +80,34 @@
       <div class="flex items-center gap-2 relative">
         <!-- Language Switcher -->
         <div class="relative">
-          <button id="langBtn" type="button" aria-label="Change language" class="px-3 py-1.5 rounded-lg border border-purple-200 dark:border-purple-800 text-xs font-mono font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500 flex items-center gap-1.5">
-            <i class="fa-solid fa-globe text-purple-700 dark:text-purple-300 font-sans"></i>
+          <button id="langBtn" type="button" aria-label="Change language" class="px-3 py-1.5 rounded-lg border border-purple-200 dark:border-purple-800 text-xs font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500 flex items-center gap-1.5">
+            <i class="fa-solid fa-globe text-purple-700 dark:text-purple-300"></i>
             <span id="langCode">EN</span>
           </button>
           <div id="langMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 shadow-xl p-1.5 z-50">
             <button type="button" onclick="setLanguage('en')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>English</span><span class="text-slate-400 font-mono">EN</span>
+              <span>English</span><span class="text-slate-400">EN</span>
             </button>
             <button type="button" onclick="setLanguage('ar')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Arabic</span><span class="text-slate-400 font-mono">AR</span>
+              <span>Arabic</span><span class="text-slate-400">AR</span>
             </button>
             <button type="button" onclick="setLanguage('ur')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Urdu</span><span class="text-slate-400 font-mono">UR</span>
+              <span>Urdu</span><span class="text-slate-400">UR</span>
             </button>
             <button type="button" onclick="setLanguage('hi')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Hindi</span><span class="text-slate-400 font-mono">HI</span>
+              <span>Hindi</span><span class="text-slate-400">HI</span>
             </button>
             <button type="button" onclick="setLanguage('es')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Spanish</span><span class="text-slate-400 font-mono">ES</span>
+              <span>Spanish</span><span class="text-slate-400">ES</span>
             </button>
             <button type="button" onclick="setLanguage('fr')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>French</span><span class="text-slate-400 font-mono">FR</span>
+              <span>French</span><span class="text-slate-400">FR</span>
             </button>
             <button type="button" onclick="setLanguage('tr')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Turkish</span><span class="text-slate-400 font-mono">TR</span>
+              <span>Turkish</span><span class="text-slate-400">TR</span>
             </button>
             <button type="button" onclick="setLanguage('id')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Indonesian</span><span class="text-slate-400 font-mono">ID</span>
+              <span>Indonesian</span><span class="text-slate-400">ID</span>
             </button>
           </div>
           <div id="google_translate_element" class="hidden"></div>
@@ -133,7 +134,7 @@
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-4">
         <i class="fa-solid fa-images"></i> Auto-Synced Photo Feed
       </div>
-      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-purple-950 dark:text-white">
+      <h1 class="brand-title text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-purple-950 dark:text-white">
         Dureflix
       </h1>
       <p class="mt-4 text-slate-600 dark:text-purple-200/80 max-w-2xl text-base leading-relaxed">
@@ -156,11 +157,11 @@
     <section id="gallery" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-display text-2xl font-bold text-purple-950 dark:text-white flex items-center gap-2.5">
+          <h2 class="brand-title text-2xl font-bold text-purple-950 dark:text-white flex items-center gap-2.5">
             <span>Photo Gallery</span>
             <span id="photoCount" class="text-xs font-mono px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">0</span>
           </h2>
-          <p id="syncStatus" class="text-sm text-slate-500 dark:text-purple-300/70"></p>
+          <p id="syncStatus" class="text-sm text-slate-500 dark:text-purple-300/70">Syncing directly from GitHub assets/ folder...</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -177,7 +178,7 @@
     <!-- Quick Caption -->
     <section id="captions" class="bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-900/60 rounded-3xl p-6 sm:p-8 space-y-4 photo-glow">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <h2 class="font-display text-xl font-bold text-purple-950 dark:text-white">Quick Caption</h2>
+        <h2 class="brand-title text-xl font-bold text-purple-950 dark:text-white">Quick Caption</h2>
         <button type="button" onclick="copyCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold">
           <i class="fa-regular fa-copy mr-1"></i> Copy Pack
         </button>
@@ -189,7 +190,7 @@
     <section id="collab" class="bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-900/60 rounded-3xl p-6 sm:p-8 space-y-5 photo-glow">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 class="font-display text-xl font-bold text-purple-950 dark:text-white mb-1">Collab & Page Inquiry</h2>
+          <h2 class="brand-title text-xl font-bold text-purple-950 dark:text-white mb-1">Collab & Page Inquiry</h2>
           <p class="text-sm text-slate-500 dark:text-purple-300/70">Reach out for photo feature requests, promotions, or page growth collaborations.</p>
         </div>
         <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold inline-flex items-center gap-2 shrink-0">
@@ -313,7 +314,7 @@
         grid.innerHTML = `
           <div class="col-span-full bg-white dark:bg-slate-900 border border-dashed border-purple-300 dark:border-purple-800 rounded-2xl p-10 text-center space-y-2 photo-glow">
             <i class="fa-regular fa-images text-3xl text-purple-600"></i>
-            <p class="font-display font-semibold text-purple-950 dark:text-white">No photos found in assets/</p>
+            <p class="brand-title font-semibold text-purple-950 dark:text-white">No photos found in assets/</p>
             <p class="text-xs text-slate-500 dark:text-purple-300/70">Upload any photo to your GitHub assets/ folder—it will appear here automatically.</p>
           </div>
         `;
