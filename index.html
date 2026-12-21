@@ -224,9 +224,9 @@
   <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 glass-header p-4 items-center justify-center" onclick="closeLightbox()">
     <div class="relative max-w-2xl w-full space-y-3" onclick="event.stopPropagation()">
       <div class="flex items-center justify-end gap-2">
-        <a id="lightboxDownload" href="#" download class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-xs font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5">
+        <button id="lightboxDownload" type="button" onclick="downloadPhoto(activePhotoUrl, activePhotoName)" class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-xs font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5">
           <i class="fa-solid fa-download"></i> Download
-        </a>
+        </button>
         <button id="lightboxCopyLinkBtn" type="button" onclick="copyActivePhotoLink()" class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-xs font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5">
           <i class="fa-regular fa-copy"></i> <span id="lightboxCopyLabel">Copy Link</span>
         </button>
@@ -291,6 +291,39 @@
         return new URL(url, window.location.href).href;
       } catch {
         return url;
+      }
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    }
+
+    async function downloadPhoto(url, filename) {
+      if (!url) return;
+      const cleanName = (filename || 'dureflix-photo.png').split('?')[0];
+
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        if (!res.ok) throw new Error('Fetch failed');
+        const blob = await res.blob();
+        triggerBlobDownload(blob, cleanName);
+      } catch {
+        const fallbackUrl = `./${ASSETS_PATH}/${cleanName}`;
+        try {
+          const res2 = await fetch(fallbackUrl);
+          if (!res2.ok) throw new Error('Fallback failed');
+          const blob2 = await res2.blob();
+          triggerBlobDownload(blob2, cleanName);
+        } catch {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
       }
     }
 
@@ -376,9 +409,9 @@
               <button type="button" title="Copy link" aria-label="Copy link" onclick="copyPhotoLink('${safeUrl}', this)" class="w-7 h-7 rounded-lg bg-slate-950/75 hover:bg-purple-700 text-white text-[11px] flex items-center justify-center backdrop-blur-sm">
                 <i class="fa-regular fa-copy"></i>
               </button>
-              <a href="${p.url}" download="${p.name}" title="Download" aria-label="Download" class="w-7 h-7 rounded-lg bg-slate-950/75 hover:bg-purple-700 text-white text-[11px] flex items-center justify-center backdrop-blur-sm">
+              <button type="button" title="Download" aria-label="Download" onclick="downloadPhoto('${safeUrl}', '${safeName}')" class="w-7 h-7 rounded-lg bg-slate-950/75 hover:bg-purple-700 text-white text-[11px] flex items-center justify-center backdrop-blur-sm">
                 <i class="fa-solid fa-download"></i>
-              </a>
+              </button>
             </div>
           </div>
         `;
@@ -410,10 +443,6 @@
       activePhotoUrl = src;
       const saved = getSavedCaptions();
       const cap = saved[name] || '';
-
-      const dl = document.getElementById('lightboxDownload');
-      dl.href = src;
-      dl.setAttribute('download', name);
 
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxTitle').textContent = cap || 'Dureflix';
