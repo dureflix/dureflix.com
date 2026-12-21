@@ -218,13 +218,14 @@
       </button>
       <img id="lightboxImg" src="" alt="" class="w-full max-h-[72vh] object-contain rounded-2xl photo-glow mx-auto" />
       <div class="bg-slate-900/95 border border-purple-800/70 rounded-2xl p-3.5 space-y-2">
-        <p id="lightboxTitle" class="text-xs font-mono font-semibold text-purple-300"></p>
+        <p id="lightboxTitle" class="text-sm font-semibold text-purple-200"></p>
         <div class="flex gap-2">
           <input id="lightboxCaptionInput" type="text" placeholder="Write your caption for this photo..." class="flex-1 rounded-xl bg-slate-950 border border-purple-800/80 px-3.5 py-2 text-sm text-white outline-none focus:border-purple-500" />
-          <button type="button" onclick="savePhotoCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold shrink-0">
+          <button id="saveCaptionBtn" type="button" onclick="savePhotoCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold shrink-0">
             Save
           </button>
         </div>
+        <p id="saveStatus" class="text-xs text-emerald-400 hidden"></p>
       </div>
     </div>
   </div>
@@ -241,12 +242,23 @@
     let allPhotos = [];
     let searchQuery = '';
     let activePhotoName = '';
+    let memoryCaptions = {};
 
     function getSavedCaptions() {
       try {
-        return JSON.parse(localStorage.getItem(CAPTION_STORAGE_KEY) || '{}');
+        const raw = localStorage.getItem(CAPTION_STORAGE_KEY);
+        if (raw) memoryCaptions = { ...memoryCaptions, ...JSON.parse(raw) };
+      } catch {}
+      return memoryCaptions;
+    }
+
+    function setSavedCaptions(obj) {
+      memoryCaptions = obj;
+      try {
+        localStorage.setItem(CAPTION_STORAGE_KEY, JSON.stringify(obj));
+        return true;
       } catch {
-        return {};
+        return false;
       }
     }
 
@@ -260,14 +272,12 @@
         name,
         url: `./${ASSETS_PATH}/${name}`
       }));
-      document.getElementById('syncStatus').textContent = statusMessage;
+      console.log(statusMessage);
       renderPhotos();
     }
 
     async function loadAssets(force = false) {
-      const statusEl = document.getElementById('syncStatus');
       const grid = document.getElementById('photoGrid');
-      statusEl.textContent = 'Syncing from GitHub assets/ folder...';
 
       if (force) {
         grid.innerHTML = '<div class="col-span-full py-12 text-center text-sm text-purple-700 dark:text-purple-300"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Fetching latest uploads...</div>';
@@ -296,7 +306,7 @@
             url: f.download_url || `./${ASSETS_PATH}/${f.name}`
           }));
 
-        statusEl.textContent = `Synced ${allPhotos.length} photo(s) from GitHub assets/`;
+        console.log(`Synced ${allPhotos.length} photo(s) from GitHub assets/`);
         renderPhotos();
       } catch (err) {
         applyFallbackGallery('GitHub API rate-limited — showing direct photos from assets/.');
@@ -343,9 +353,16 @@
     function openLightbox(src, name) {
       activePhotoName = name;
       const saved = getSavedCaptions();
+      const cap = saved[name] || '';
+
       document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxTitle').textContent = name;
-      document.getElementById('lightboxCaptionInput').value = saved[name] || '';
+      document.getElementById('lightboxTitle').textContent = cap || 'Dureflix';
+      document.getElementById('lightboxCaptionInput').value = cap;
+
+      const status = document.getElementById('saveStatus');
+      status.textContent = '';
+      status.classList.add('hidden');
+
       const lb = document.getElementById('lightbox');
       lb.classList.remove('hidden');
       lb.classList.add('flex');
@@ -354,10 +371,17 @@
     function savePhotoCaption() {
       if (!activePhotoName) return;
       const val = document.getElementById('lightboxCaptionInput').value.trim();
-      const saved = getSavedCaptions();
+      const saved = { ...getSavedCaptions() };
+
       if (val) saved[activePhotoName] = val;
       else delete saved[activePhotoName];
-      localStorage.setItem(CAPTION_STORAGE_KEY, JSON.stringify(saved));
+
+      const persisted = setSavedCaptions(saved);
+      document.getElementById('lightboxTitle').textContent = val || 'Dureflix';
+
+      const status = document.getElementById('saveStatus');
+      status.textContent = persisted ? 'Saved' : 'Saved for this session (browser storage blocked)';
+      status.classList.remove('hidden');
     }
 
     function closeLightbox() {
