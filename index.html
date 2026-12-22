@@ -1,545 +1,292 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dureflix</title>
+  <title>Dureflix — Photo Gallery</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      top: 0 !important;
-      position: static !important;
-      font-family: "Plus Jakarta Sans", sans-serif;
-    }
-    .glass-header {
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .goog-te-banner-frame.skiptranslate,
-    .goog-te-gadget-icon,
-    #google_translate_element,
-    .skiptranslate > iframe,
-    .goog-te-balloon-frame,
-    #goog-gt-tt,
-    .goog-tooltip,
-    .goog-te-gadget {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      height: 0 !important;
-      width: 0 !important;
-      pointer-events: none !important;
-    }
-    .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
-
-    .soft-glow {
-      box-shadow: 0 6px 22px -6px rgba(168, 85, 247, 0.2);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .soft-glow:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px -6px rgba(168, 85, 247, 0.3);
-    }
-    html.dark .soft-glow {
-      box-shadow: 0 8px 24px -6px rgba(168, 85, 247, 0.22);
-    }
-    html.dark .soft-glow:hover {
-      box-shadow: 0 12px 30px -4px rgba(168, 85, 247, 0.34);
-    }
-    .subtle-border {
-      border: 1px solid rgba(168, 85, 247, 0.3);
-    }
-  </style>
 </head>
-<body class="bg-purple-50/70 text-slate-900 dark:bg-slate-950 dark:text-purple-50 antialiased transition-colors">
-
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
   <!-- Header -->
-  <header class="sticky top-0 z-30 glass-header bg-white/85 dark:bg-slate-950/85 subtle-border border-x-0 border-t-0">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="font-bold text-xl tracking-tight flex items-center gap-2.5 shrink-0">
-        <span class="w-8 h-8 rounded-lg bg-purple-700 text-white flex items-center justify-center text-sm shadow-sm">
-          <i class="fa-solid fa-camera-retro"></i>
-        </span>
-        <span class="text-purple-950 dark:text-purple-100">Dureflix</span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-purple-200/80">
-        <a href="#gallery" class="hover:text-purple-700 dark:hover:text-purple-300">Gallery</a>
-        <a href="#captions" class="hover:text-purple-700 dark:hover:text-purple-300">Quick Caption</a>
-        <a href="#collab" class="hover:text-purple-700 dark:hover:text-purple-300">Collab</a>
-      </nav>
-
-      <div class="flex items-center gap-2 relative shrink-0">
-        <!-- Language Switcher -->
-        <div class="relative">
-          <button id="langBtn" type="button" aria-label="Change language" class="px-3 py-1.5 rounded-lg subtle-border text-xs font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500 flex items-center gap-1.5">
-            <i class="fa-solid fa-globe text-purple-700 dark:text-purple-300"></i>
-            <span id="langCode">EN</span>
-          </button>
-          <div id="langMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-slate-900 subtle-border shadow-xl p-1.5 z-50">
-            <button type="button" onclick="setLanguage('en')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>English</span><span class="text-slate-400">EN</span>
-            </button>
-            <button type="button" onclick="setLanguage('ar')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Arabic</span><span class="text-slate-400">AR</span>
-            </button>
-            <button type="button" onclick="setLanguage('ur')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Urdu</span><span class="text-slate-400">UR</span>
-            </button>
-            <button type="button" onclick="setLanguage('hi')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Hindi</span><span class="text-slate-400">HI</span>
-            </button>
-            <button type="button" onclick="setLanguage('es')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Spanish</span><span class="text-slate-400">ES</span>
-            </button>
-            <button type="button" onclick="setLanguage('fr')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>French</span><span class="text-slate-400">FR</span>
-            </button>
-            <button type="button" onclick="setLanguage('tr')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Turkish</span><span class="text-slate-400">TR</span>
-            </button>
-            <button type="button" onclick="setLanguage('id')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-purple-50 dark:hover:bg-purple-950 flex justify-between">
-              <span>Indonesian</span><span class="text-slate-400">ID</span>
-            </button>
-          </div>
-          <div id="google_translate_element" class="hidden"></div>
-        </div>
-
-        <button id="themeBtn" type="button" aria-label="Toggle theme" class="px-3 py-1.5 rounded-lg subtle-border text-xs font-semibold text-purple-900 dark:text-purple-200 hover:border-purple-500">
-          <i id="themeIcon" class="fa-solid fa-sun"></i>
-        </button>
-
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <img
           id="headerAvatar"
           src="./assets/74152_20.png"
           alt="Dureflix"
-          class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-purple-500/70 shrink-0 bg-purple-200 dark:bg-purple-900"
+          class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0"
+          onerror="this.style.display='none'"
         />
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Dureflix Gallery</h1>
+          <p id="photoCount" class="text-xs text-slate-500">Loading manifest...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="syncBtn"
+          type="button"
+          class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] transition"
+        >
+          Sync
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-4 pt-6 pb-14 space-y-12">
-
-    <!-- Hero -->
-    <section class="scroll-mt-24 bg-white dark:bg-slate-900 subtle-border rounded-3xl p-6 sm:p-10 soft-glow">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-4">
-        <i class="fa-solid fa-images"></i> Auto-Synced Photo Feed
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-purple-950 dark:text-white">
-        Dureflix
-      </h1>
-      <p class="mt-3 text-slate-600 dark:text-purple-200/80 max-w-2xl text-base leading-relaxed">
-        An independent community dedicated to Dure Fishan Saleem. Stay connected with us. 😊💜
-      </p>
-      <div class="mt-6 space-y-2.5">
-        <a href="#gallery" class="block w-full text-center px-5 py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold shadow-sm">
-          Browse Gallery
-        </a>
-        <div class="grid grid-cols-2 gap-2.5">
-          <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-900 text-sm font-semibold inline-flex items-center justify-center gap-2">
-            <i class="fa-brands fa-facebook"></i> Facebook
-          </a>
-          <a href="#collab" class="px-4 py-2.5 rounded-xl subtle-border text-purple-900 dark:text-purple-100 hover:border-purple-500 text-sm font-semibold inline-flex items-center justify-center">
-            Collab & Promotion
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dynamic Photo Gallery -->
-    <section id="gallery" class="scroll-mt-24 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-2xl font-bold text-purple-950 dark:text-white flex items-center gap-2.5">
-            <span>Photo Gallery</span>
-            <span id="photoCount" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">0</span>
-          </h2>
-          <p id="syncStatus" class="hidden text-sm text-slate-500 dark:text-purple-300/70">Syncing directly from GitHub assets/ folder...</p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="searchInput" type="search" placeholder="Search filename..." class="px-3.5 py-1.5 rounded-full text-xs bg-white dark:bg-slate-900 subtle-border outline-none focus:border-purple-500" />
-          <button id="refreshBtn" type="button" onclick="loadAssets(true)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-900">
-            <i class="fa-solid fa-rotate"></i> Sync
-          </button>
-        </div>
-      </div>
-
-      <div id="photoGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5"></div>
-    </section>
-
-    <!-- Quick Caption -->
-    <section id="captions" class="scroll-mt-24 bg-white dark:bg-slate-900 subtle-border rounded-3xl p-6 sm:p-8 space-y-4 soft-glow">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-xl font-bold text-purple-950 dark:text-white">Quick Caption</h2>
-        <button id="copyCaptionBtn" type="button" onclick="copyCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold inline-flex items-center gap-1.5">
-          <i class="fa-regular fa-copy"></i> <span id="copyCaptionLabel">Copy Pack</span>
-        </button>
-      </div>
-      <div id="captionText" class="w-full rounded-2xl subtle-border bg-purple-50/50 dark:bg-slate-950 p-4 text-sm text-slate-800 dark:text-purple-100 select-all leading-relaxed">Follow Dureflix. Keep us in your prayers. #DureFishan #Durefishansaleem</div>
-    </section>
-
-    <!-- Collab Form -->
-    <section id="collab" class="scroll-mt-24 bg-white dark:bg-slate-900 subtle-border rounded-3xl p-6 sm:p-8 space-y-5 soft-glow">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 class="text-xl font-bold text-purple-950 dark:text-white mb-1">Collab & Page Inquiry</h2>
-          <p class="text-sm text-slate-500 dark:text-purple-300/70">Reach out for photo feature requests, promotions, or page growth collaborations.</p>
-        </div>
-        <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold inline-flex items-center gap-2 shrink-0">
-          <i class="fa-brands fa-facebook"></i> Open Facebook
-        </a>
-      </div>
-      <form id="collabForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="text" required placeholder="Your name or page name" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
-        <input type="text" required placeholder="Facebook / Instagram link" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
-        <textarea rows="3" required placeholder="Tell us about your collaboration idea..." class="sm:col-span-2 rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500 resize-none"></textarea>
-        <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-sm">
-          Send Request
-        </button>
-      </form>
-      <p id="formMsg" class="hidden text-sm font-medium text-emerald-500">Request submitted. Thank you!</p>
-    </section>
-
+  <!-- Main Gallery -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5">
+    <div id="statusBanner" class="hidden mb-4 px-4 py-3 rounded-xl text-sm border"></div>
+    <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
   </main>
 
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+    Follow Dureflix. Keep us in your prayers. #DureFishan #Durefishansaleem
+  </footer>
+
   <!-- Lightbox Modal -->
-  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 glass-header p-4 items-center justify-center" onclick="closeLightbox()">
-    <div class="relative max-w-2xl w-full space-y-3" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-end gap-2">
-        <button id="lightboxDownload" type="button" onclick="downloadPhoto(activePhotoUrl, activePhotoName)" class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-xs font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5">
-          <i class="fa-solid fa-download"></i> Download
-        </button>
-        <button id="lightboxCopyLinkBtn" type="button" onclick="copyActivePhotoLink()" class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-xs font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5">
-          <i class="fa-regular fa-copy"></i> <span id="lightboxCopyLabel">Copy Link</span>
-        </button>
-        <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-slate-900/90 subtle-border text-white text-sm hover:text-purple-300">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-contain rounded-2xl soft-glow mx-auto" />
-      <div class="bg-slate-900/95 subtle-border rounded-2xl p-3.5 space-y-2">
-        <p id="lightboxTitle" class="text-sm font-semibold text-purple-200"></p>
-        <div class="flex gap-2">
-          <input id="lightboxCaptionInput" type="text" placeholder="Write your caption for this photo..." class="flex-1 rounded-xl bg-slate-950 subtle-border px-3.5 py-2 text-sm text-white outline-none focus:border-purple-500" />
-          <button id="saveCaptionBtn" type="button" onclick="savePhotoCaption()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold shrink-0">
-            Save
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between text-white text-xs sm:text-sm">
+        <span id="lightboxName" class="truncate pr-3"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="downloadBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-white text-slate-900 font-medium hover:bg-slate-100"
+          >
+            Download
+          </button>
+          <button
+            id="closeLightboxBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25"
+          >
+            Close
           </button>
         </div>
-        <p id="saveStatus" class="text-xs text-emerald-400 hidden"></p>
+      </div>
+
+      <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-auto object-contain rounded-lg" />
+
+      <div class="w-full max-w-xl flex gap-2">
+        <input
+          id="captionInput"
+          type="text"
+          placeholder="Add a local caption..."
+          class="flex-1 px-3 py-2 rounded-lg bg-white/10 text-white placeholder-white/60 border border-white/20 text-sm focus:outline-none"
+        />
+        <button
+          id="saveCaptionBtn"
+          type="button"
+          class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-sm hover:bg-emerald-400"
+        >
+          Save
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    const REPO_OWNER = 'dureflix';
-    const REPO_NAME = 'dureflix.com';
     const ASSETS_PATH = 'assets';
     const AVATAR_NAMES = ['dureflix-avatar.png', 'dureflix-avatar.jpg', '74152_20.png'];
-    const FALLBACK_GALLERY = ['IMG_20261218_202356.png', 'IMG_20261221_123304.png'];
-    const IMG_EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
-    const CAPTION_STORAGE_KEY = 'dureflix_photo_captions_v1';
+    const IMAGE_EXT_REGEX = /\.(jpe?g|png|webp|gif|avif)$/i;
+    const CAPTION_STORAGE_KEY = 'dureflix_captions_v1';
 
     let allPhotos = [];
-    let searchQuery = '';
-    let activePhotoName = '';
-    let activePhotoUrl = '';
-    let memoryCaptions = {};
+    let currentPhoto = null;
 
-    function getSavedCaptions() {
-      try {
-        const raw = localStorage.getItem(CAPTION_STORAGE_KEY);
-        if (raw) memoryCaptions = { ...memoryCaptions, ...JSON.parse(raw) };
-      } catch {}
-      return memoryCaptions;
-    }
+    const galleryGrid = document.getElementById('galleryGrid');
+    const photoCount = document.getElementById('photoCount');
+    const statusBanner = document.getElementById('statusBanner');
+    const headerAvatar = document.getElementById('headerAvatar');
+    const syncBtn = document.getElementById('syncBtn');
 
-    function setSavedCaptions(obj) {
-      memoryCaptions = obj;
-      try {
-        localStorage.setItem(CAPTION_STORAGE_KEY, JSON.stringify(obj));
-        return true;
-      } catch {
-        return false;
-      }
-    }
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxName = document.getElementById('lightboxName');
+    const captionInput = document.getElementById('captionInput');
+    const saveCaptionBtn = document.getElementById('saveCaptionBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
 
     function isAvatarFile(filename) {
-      const lower = filename.toLowerCase();
+      const lower = String(filename || '').toLowerCase();
       return lower.includes('avatar') || AVATAR_NAMES.includes(lower);
     }
 
-    function toAbsoluteUrl(url) {
+    function getCaptions() {
       try {
-        return new URL(url, window.location.href).href;
+        return JSON.parse(localStorage.getItem(CAPTION_STORAGE_KEY) || '{}');
       } catch {
-        return url;
+        return {};
       }
     }
 
-    function triggerBlobDownload(blob, filename) {
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    function setCaption(filename, text) {
+      const captions = getCaptions();
+      if (text.trim()) {
+        captions[filename] = text.trim();
+      } else {
+        delete captions[filename];
+      }
+      localStorage.setItem(CAPTION_STORAGE_KEY, JSON.stringify(captions));
     }
 
-    async function downloadPhoto(url, filename) {
-      if (!url) return;
-      const cleanName = (filename || 'dureflix-photo.png').split('?')[0];
-
-      try {
-        const res = await fetch(url, { mode: 'cors' });
-        if (!res.ok) throw new Error('Fetch failed');
-        const blob = await res.blob();
-        triggerBlobDownload(blob, cleanName);
-      } catch {
-        const fallbackUrl = `./${ASSETS_PATH}/${cleanName}`;
-        try {
-          const res2 = await fetch(fallbackUrl);
-          if (!res2.ok) throw new Error('Fallback failed');
-          const blob2 = await res2.blob();
-          triggerBlobDownload(blob2, cleanName);
-        } catch {
-          window.open(url, '_blank', 'noopener,noreferrer');
-        }
+    function showStatus(message, type = 'info') {
+      statusBanner.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200', 'bg-slate-100', 'text-slate-700', 'border-slate-200');
+      if (type === 'error') {
+        statusBanner.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+      } else if (type === 'warn') {
+        statusBanner.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+      } else {
+        statusBanner.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
       }
+      statusBanner.textContent = message;
     }
 
-    function applyFallbackGallery(statusMessage) {
-      allPhotos = FALLBACK_GALLERY.slice().reverse().map(name => ({
-        name,
-        url: `./${ASSETS_PATH}/${name}`
-      }));
-      console.log(statusMessage);
-      renderPhotos();
-    }
-
-    async function loadAssets(force = false) {
-      const grid = document.getElementById('photoGrid');
-
-      if (force) {
-        grid.innerHTML = '<div class="col-span-full py-12 text-center text-sm text-purple-700 dark:text-purple-300"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Fetching latest uploads...</div>';
-      }
-
-      try {
-        const cacheBust = force ? `?t=${Date.now()}` : '';
-        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${encodeURIComponent(REPO_NAME)}/contents/${ASSETS_PATH}${cacheBust}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const files = await res.json();
-        const images = (Array.isArray(files) ? files : [])
-          .filter(item => item.type === 'file' && IMG_EXT.test(item.name));
-
-        const avatarFile = images.find(f => isAvatarFile(f.name));
-        if (avatarFile) {
-          document.getElementById('headerAvatar').src = avatarFile.download_url || `./${ASSETS_PATH}/${avatarFile.name}`;
-        }
-
-        const galleryImages = images.filter(f => !isAvatarFile(f.name));
-
-        allPhotos = galleryImages
-          .reverse()
-          .map(f => ({
-            name: f.name,
-            url: f.download_url || `./${ASSETS_PATH}/${f.name}`
-          }));
-
-        console.log(`Synced ${allPhotos.length} photo(s) from GitHub assets/`);
-        renderPhotos();
-      } catch (err) {
-        applyFallbackGallery('GitHub API rate-limited — showing direct photos from assets/.');
-      }
+    function hideStatus() {
+      statusBanner.classList.add('hidden');
     }
 
     function renderPhotos() {
-      const grid = document.getElementById('photoGrid');
-      const countEl = document.getElementById('photoCount');
+      const captions = getCaptions();
+      galleryGrid.innerHTML = '';
 
-      const filtered = allPhotos.filter(p => !searchQuery || p.name.toLowerCase().includes(searchQuery));
-      countEl.textContent = String(filtered.length);
-
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white dark:bg-slate-900 subtle-border rounded-2xl p-10 text-center space-y-2 soft-glow">
-            <i class="fa-regular fa-images text-3xl text-purple-600"></i>
-            <p class="font-semibold text-purple-950 dark:text-white">No photos found in assets/</p>
-            <p class="text-xs text-slate-500 dark:text-purple-300/70">Upload any photo to your GitHub assets/ folder—it will appear here automatically.</p>
-          </div>
-        `;
+      if (!allPhotos.length) {
+        photoCount.textContent = '0 photos';
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
-        const safeUrl = p.url.replace(/'/g, "\\'");
-        const safeName = p.name.replace(/'/g, "\\'");
-        return `
-          <div data-card-name="${p.name}" onclick="openLightbox('${safeUrl}', '${safeName}')" class="cursor-pointer rounded-2xl overflow-hidden subtle-border bg-purple-950/20 soft-glow relative group">
-            <div class="aspect-[4/5] overflow-hidden">
-              <img
-                src="${p.url}"
-                alt="Dureflix photo"
-                loading="lazy"
-                onerror="this.closest('[data-card-name]')?.remove()"
-                class="w-full h-full object-cover object-top"
-              />
-            </div>
-            <div class="absolute top-2 right-2 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" onclick="event.stopPropagation()">
-              <button type="button" title="Copy link" aria-label="Copy link" onclick="copyPhotoLink('${safeUrl}', this)" class="w-7 h-7 rounded-lg bg-slate-950/75 hover:bg-purple-700 text-white text-[11px] flex items-center justify-center backdrop-blur-sm">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-              <button type="button" title="Download" aria-label="Download" onclick="downloadPhoto('${safeUrl}', '${safeName}')" class="w-7 h-7 rounded-lg bg-slate-950/75 hover:bg-purple-700 text-white text-[11px] flex items-center justify-center backdrop-blur-sm">
-                <i class="fa-solid fa-download"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      photoCount.textContent = `${allPhotos.length} photos`;
+
+      const fragment = document.createDocumentFragment();
+      allPhotos.forEach((photo) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-200 border border-slate-200 text-left focus:outline-none focus:ring-2 focus:ring-slate-900';
+
+        const img = document.createElement('img');
+        img.src = photo.url;
+        img.alt = photo.name;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-300';
+
+        const overlay = document.createElement('div');
+        overlay.className = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5 text-white';
+
+        const title = document.createElement('p');
+        title.className = 'text-[11px] font-medium truncate';
+        title.textContent = captions[photo.name] || photo.name;
+
+        overlay.appendChild(title);
+        card.appendChild(img);
+        card.appendChild(overlay);
+        card.addEventListener('click', () => openLightbox(photo));
+
+        fragment.appendChild(card);
+      });
+
+      galleryGrid.appendChild(fragment);
     }
 
-    function copyPhotoLink(url, btn) {
-      const fullUrl = toAbsoluteUrl(url);
-      navigator.clipboard?.writeText(fullUrl);
-      if (btn) {
-        const icon = btn.querySelector('i');
-        if (icon) {
-          icon.className = 'fa-solid fa-check';
-          setTimeout(() => { icon.className = 'fa-regular fa-copy'; }, 1400);
+    async function loadAssets(force = false) {
+      const v = force ? `?v=${Date.now()}` : '';
+      syncBtn.disabled = true;
+      syncBtn.textContent = 'Syncing...';
+
+      try {
+        const res = await fetch(`./${ASSETS_PATH}/manifest.json${v}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        const rawList = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.files)
+            ? data.files
+            : [];
+
+        const files = rawList
+          .map(item => typeof item === 'string' ? item : item?.name)
+          .filter(name => typeof name === 'string' && IMAGE_EXT_REGEX.test(name));
+
+        const avatarFile = files.find(f => isAvatarFile(f));
+        if (avatarFile) {
+          headerAvatar.src = `./${ASSETS_PATH}/${encodeURIComponent(avatarFile)}${v}`;
+          headerAvatar.style.display = '';
         }
+
+        allPhotos = files
+          .filter(f => !isAvatarFile(f))
+          .reverse()
+          .map(name => ({
+            name,
+            url: `./${ASSETS_PATH}/${encodeURIComponent(name)}${v}`
+          }));
+
+        hideStatus();
+        renderPhotos();
+      } catch (err) {
+        console.warn('Manifest load failed:', err);
+        showStatus(`Could not load ./${ASSETS_PATH}/manifest.json (${err.message}).`, 'error');
+        renderPhotos();
+      } finally {
+        syncBtn.disabled = false;
+        syncBtn.textContent = 'Sync';
       }
     }
 
-    function copyActivePhotoLink() {
-      if (!activePhotoUrl) return;
-      navigator.clipboard?.writeText(toAbsoluteUrl(activePhotoUrl));
-      const label = document.getElementById('lightboxCopyLabel');
-      label.textContent = 'Copied!';
-      setTimeout(() => { label.textContent = 'Copy Link'; }, 1500);
-    }
-
-    function openLightbox(src, name) {
-      activePhotoName = name;
-      activePhotoUrl = src;
-      const saved = getSavedCaptions();
-      const cap = saved[name] || '';
-
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxTitle').textContent = cap || 'Dureflix';
-      document.getElementById('lightboxCaptionInput').value = cap;
-      document.getElementById('lightboxCopyLabel').textContent = 'Copy Link';
-
-      const status = document.getElementById('saveStatus');
-      status.textContent = '';
-      status.classList.add('hidden');
-
-      const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-
-    function savePhotoCaption() {
-      if (!activePhotoName) return;
-      const val = document.getElementById('lightboxCaptionInput').value.trim();
-      const saved = { ...getSavedCaptions() };
-
-      if (val) saved[activePhotoName] = val;
-      else delete saved[activePhotoName];
-
-      const persisted = setSavedCaptions(saved);
-      document.getElementById('lightboxTitle').textContent = val || 'Dureflix';
-
-      const status = document.getElementById('saveStatus');
-      status.textContent = persisted ? 'Saved' : 'Saved for this session (browser storage blocked)';
-      status.classList.remove('hidden');
+    function openLightbox(photo) {
+      currentPhoto = photo;
+      lightboxName.textContent = photo.name;
+      lightboxImg.src = photo.url;
+      lightboxImg.alt = photo.name;
+      captionInput.value = getCaptions()[photo.name] || '';
+      lightbox.classList.remove('hidden');
     }
 
     function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
+      lightbox.classList.add('hidden');
+      lightboxImg.src = '';
+      currentPhoto = null;
     }
 
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
+    saveCaptionBtn.addEventListener('click', () => {
+      if (!currentPhoto) return;
+      setCaption(currentPhoto.name, captionInput.value);
       renderPhotos();
+      showStatus('Caption saved locally.', 'info');
     });
 
-    function copyCaption() {
-      const text = document.getElementById('captionText').textContent.trim();
-      navigator.clipboard?.writeText(text);
-      const label = document.getElementById('copyCaptionLabel');
-      label.textContent = 'Copied!';
-      setTimeout(() => { label.textContent = 'Copy Pack'; }, 1600);
-    }
-
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      const icon = document.getElementById('themeIcon');
-      icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    });
-
-    const langBtn = document.getElementById('langBtn');
-    const langMenu = document.getElementById('langMenu');
-    langBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      langMenu.classList.toggle('hidden');
-    });
-    document.addEventListener('click', () => langMenu.classList.add('hidden'));
-
-    function setLanguage(code) {
-      document.getElementById('langCode').textContent = code.toUpperCase();
-      langMenu.classList.add('hidden');
-
-      if (code === 'en') {
-        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + location.hostname + ";";
-        location.reload();
-        return;
+    downloadBtn.addEventListener('click', async () => {
+      if (!currentPhoto) return;
+      try {
+        const res = await fetch(currentPhoto.url);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = currentPhoto.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch {
+        window.open(currentPhoto.url, '_blank', 'noopener');
       }
-
-      document.cookie = `googtrans=/en/${code}; path=/`;
-      const combo = document.querySelector('.goog-te-combo');
-      if (combo) {
-        combo.value = code;
-        combo.dispatchEvent(new Event('change'));
-      } else {
-        location.reload();
-      }
-    }
-
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
-    }
-
-    document.getElementById('collabForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('formMsg').classList.remove('hidden');
-      e.target.reset();
     });
 
-    loadAssets();
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    syncBtn.addEventListener('click', () => loadAssets(true));
+
+    loadAssets(false);
   </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
