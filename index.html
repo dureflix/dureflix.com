@@ -207,17 +207,7 @@
           <i class="fa-brands fa-facebook"></i> Open Facebook
         </a>
       </div>
-      <form
-        id="collabForm"
-        action="https://formsubmit.co/dureflix@gmail.com"
-        method="POST"
-        class="grid grid-cols-1 sm:grid-cols-2 gap-4"
-      >
-        <input type="hidden" name="_subject" value="New Dureflix Collab Request" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input id="collabNextInput" type="hidden" name="_next" value="" />
-
+      <form id="collabForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <input type="text" name="name" required placeholder="Your name or page name" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
         <input type="text" name="social_link" required placeholder="Facebook / Instagram link" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
         <textarea name="message" rows="3" required placeholder="Tell us about your collaboration idea..." class="sm:col-span-2 rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500 resize-none"></textarea>
@@ -225,7 +215,7 @@
           Send Request
         </button>
       </form>
-      <p id="formMsg" class="hidden text-sm font-medium text-emerald-500">Request submitted. Thank you!</p>
+      <p id="formMsg" class="hidden text-sm font-medium text-emerald-500"></p>
     </section>
 
   </main>
@@ -276,24 +266,13 @@
     const AVATAR_NAMES = ['dureflix-avatar.png', 'dureflix-avatar.jpg', '74152_20.png'];
     const IMG_EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
     const CAPTION_STORAGE_KEY = 'dureflix_photo_captions_v1';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHsaARJ2R_TiwzTiKtU7ef6URAXIV0DTQFsvG31NNI9r36Hgwh6A0055gQVvjTXBE6H4w/exec';
 
     let allPhotos = [];
     let searchQuery = '';
     let activePhotoName = '';
     let activePhotoUrl = '';
     let memoryCaptions = {};
-
-    (function initCollabNext() {
-      const nextInput = document.getElementById('collabNextInput');
-      if (nextInput) {
-        const base = `${window.location.origin}${window.location.pathname}`;
-        nextInput.value = `${base}?collab=sent#collab`;
-      }
-      if (new URLSearchParams(window.location.search).get('collab') === 'sent') {
-        const msg = document.getElementById('formMsg');
-        if (msg) msg.classList.remove('hidden');
-      }
-    })();
 
     function getSavedCaptions() {
       try {
@@ -581,6 +560,44 @@
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
     }
+
+    document.getElementById('collabForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('sendRequestBtn');
+      const msg = document.getElementById('formMsg');
+
+      const params = new URLSearchParams({
+        name: form.elements.name.value.trim(),
+        social_link: form.elements.social_link.value.trim(),
+        message: form.elements.message.value.trim()
+      });
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      msg.classList.add('hidden');
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: params.toString()
+        });
+
+        msg.className = 'text-sm font-medium text-emerald-500';
+        msg.textContent = 'Request submitted. Thank you!';
+        msg.classList.remove('hidden');
+        form.reset();
+      } catch {
+        msg.className = 'text-sm font-medium text-amber-400';
+        msg.textContent = 'Could not send right now. Please try again later.';
+        msg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Request';
+      }
+    });
 
     loadAssets();
   </script>
