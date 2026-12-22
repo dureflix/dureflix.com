@@ -2,10 +2,11 @@ name: Update assets manifest
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
-      - 'assets/**'
-      - '!assets/manifest.json'
+      - "assets/**"
+      - "!assets/manifest.json"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Generate assets/manifest.json
         run: |
           node -e '
@@ -25,13 +25,10 @@ jobs:
             const dir = "assets";
             const exts = new Set([".jpg",".jpeg",".png",".webp",".gif",".avif"]);
             const files = fs.existsSync(dir)
-              ? fs.readdirSync(dir)
-                  .filter(f => exts.has(path.extname(f).toLowerCase()))
-                  .sort()
+              ? fs.readdirSync(dir).filter(f => exts.has(path.extname(f).toLowerCase())).sort()
               : [];
             fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(files, null, 2) + "\n");
           '
-
       - name: Commit manifest if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -39,4 +36,3 @@ jobs:
           git add assets/manifest.json
           git diff --cached --quiet || git commit -m "chore: update assets manifest"
           git push
-          
