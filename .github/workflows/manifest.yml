@@ -17,18 +17,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Generate assets/manifest.json
         run: |
-          node -e '
-            const fs = require("fs");
-            const path = require("path");
-            const dir = "assets";
-            const exts = new Set([".jpg",".jpeg",".png",".webp",".gif",".avif"]);
-            const files = fs.existsSync(dir)
-              ? fs.readdirSync(dir).filter(f => exts.has(path.extname(f).toLowerCase())).sort()
-              : [];
-            fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(files, null, 2) + "\n");
-          '
+          python3 - <<'EOF'
+          import json
+          import os
+
+          folder = "assets"
+          exts = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
+          files = []
+
+          if os.path.isdir(folder):
+              for name in sorted(os.listdir(folder)):
+                  if os.path.splitext(name)[1].lower() in exts:
+                      files.append(name)
+
+          os.makedirs(folder, exist_ok=True)
+          with open(os.path.join(folder, "manifest.json"), "w", encoding="utf-8") as f:
+              json.dump(files, f, indent=2)
+              f.write("\n")
+          EOF
+
       - name: Commit manifest if changed
         run: |
           git config user.name "github-actions[bot]"
