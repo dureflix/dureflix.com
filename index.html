@@ -135,7 +135,7 @@
     </div>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-4 pt-6 pb-14 space-y-12">
+  <main id="top" class="max-w-5xl mx-auto px-4 pt-6 pb-10 space-y-12">
 
     <!-- Hero -->
     <section class="scroll-mt-24 bg-white dark:bg-slate-900 subtle-border rounded-3xl p-6 sm:p-10 soft-glow">
@@ -203,22 +203,52 @@
           <h2 class="text-xl font-bold text-purple-950 dark:text-white mb-1">Collab & Page Inquiry</h2>
           <p class="text-sm text-slate-500 dark:text-purple-300/70">Reach out for photo feature requests, promotions, or page growth collaborations.</p>
         </div>
-        <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold inline-flex items-center gap-2 shrink-0">
-          <i class="fa-brands fa-facebook"></i> Open Facebook
-        </a>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="https://www.facebook.com/dureflix" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold inline-flex items-center gap-2">
+            <i class="fa-brands fa-facebook"></i> Open Facebook
+          </a>
+          <a href="mailto:dureflix@gmail.com" class="px-4 py-2.5 rounded-xl subtle-border text-purple-900 dark:text-purple-100 hover:border-purple-500 text-xs font-semibold inline-flex items-center gap-2">
+            <i class="fa-regular fa-envelope"></i> dureflix@gmail.com
+          </a>
+        </div>
       </div>
       <form id="collabForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="text" required placeholder="Your name or page name" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
-        <input type="text" required placeholder="Facebook / Instagram link" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
-        <textarea rows="3" required placeholder="Tell us about your collaboration idea..." class="sm:col-span-2 rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500 resize-none"></textarea>
-        <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-sm">
+        <input type="text" name="name" required placeholder="Your name or page name" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
+        <input type="text" name="social_link" required placeholder="Facebook / Instagram link" class="rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500" />
+        <textarea name="message" rows="3" required placeholder="Tell us about your collaboration idea..." class="sm:col-span-2 rounded-xl subtle-border bg-purple-50/50 dark:bg-slate-950 px-4 py-3 text-sm outline-none focus:border-purple-500 resize-none"></textarea>
+        <button id="sendRequestBtn" type="submit" class="sm:col-span-2 py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-sm">
           Send Request
         </button>
       </form>
-      <p id="formMsg" class="hidden text-sm font-medium text-emerald-500">Request submitted. Thank you!</p>
+      <p id="formMsg" class="hidden text-sm font-medium text-emerald-500"></p>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500 dark:text-purple-300/70">
+        <span>Direct email: <a href="mailto:dureflix@gmail.com" class="text-purple-400 hover:underline">dureflix@gmail.com</a></span>
+        <button type="button" onclick="copyCollabEmail()" class="px-3 py-1 rounded-lg subtle-border text-purple-200 hover:border-purple-500 inline-flex items-center gap-1.5">
+          <i class="fa-regular fa-copy"></i> <span id="copyEmailLabel">Copy Gmail</span>
+        </button>
+      </div>
     </section>
 
   </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-purple-500/20 bg-white/70 dark:bg-slate-950/80 py-4 px-4">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-slate-500 dark:text-purple-300/70">
+      <div class="flex items-center gap-2.5">
+        <img
+          id="footerAvatar"
+          src="./assets/74152_20.png"
+          alt="Dureflix"
+          class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-purple-500/70 shrink-0 bg-purple-200 dark:bg-purple-900"
+        />
+        <span>© 2026 Dureflix</span>
+      </div>
+      <span class="opacity-40">•</span>
+      <a href="mailto:dureflix@gmail.com" class="hover:text-purple-700 dark:hover:text-purple-300 inline-flex items-center gap-1.5">
+        <i class="fa-regular fa-envelope"></i> dureflix@gmail.com
+      </a>
+    </div>
+  </footer>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/85 glass-header p-4 items-center justify-center" onclick="closeLightbox()">
@@ -253,6 +283,7 @@
     const AVATAR_NAMES = ['dureflix-avatar.png', 'dureflix-avatar.jpg', '74152_20.png'];
     const IMG_EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
     const CAPTION_STORAGE_KEY = 'dureflix_photo_captions_v1';
+    const COLLAB_EMAIL = 'dureflix@gmail.com';
 
     let allPhotos = [];
     let searchQuery = '';
@@ -350,7 +381,10 @@
 
         const avatarFile = images.find(f => isAvatarFile(f));
         if (avatarFile) {
-          document.getElementById('headerAvatar').src = `./${ASSETS_PATH}/${encodeURIComponent(avatarFile)}${cacheBust}`;
+          const avatarUrl = `./${ASSETS_PATH}/${encodeURIComponent(avatarFile)}${cacheBust}`;
+          document.getElementById('headerAvatar').src = avatarUrl;
+          const footerAvatar = document.getElementById('footerAvatar');
+          if (footerAvatar) footerAvatar.src = avatarUrl;
         }
 
         const galleryImages = images.filter(f => !isAvatarFile(f));
@@ -505,6 +539,13 @@
       setTimeout(() => { label.textContent = 'Copy Pack'; }, 1600);
     }
 
+    function copyCollabEmail() {
+      navigator.clipboard?.writeText(COLLAB_EMAIL);
+      const label = document.getElementById('copyEmailLabel');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = 'Copy Gmail'; }, 1500);
+    }
+
     document.getElementById('themeBtn').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       const icon = document.getElementById('themeIcon');
@@ -544,10 +585,57 @@
       new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
     }
 
-    document.getElementById('collabForm').addEventListener('submit', (e) => {
+    document.getElementById('collabForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      document.getElementById('formMsg').classList.remove('hidden');
-      e.target.reset();
+      const form = e.target;
+      const btn = document.getElementById('sendRequestBtn');
+      const msg = document.getElementById('formMsg');
+
+      const name = form.elements.name.value.trim();
+      const socialLink = form.elements.social_link.value.trim();
+      const message = form.elements.message.value.trim();
+
+      const payload = {
+        name,
+        social_link: socialLink,
+        message,
+        _subject: 'New Dureflix Collab Request',
+        _captcha: 'false'
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      msg.classList.add('hidden');
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(COLLAB_EMAIL)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false') {
+          throw new Error(data.message || 'Send failed');
+        }
+
+        msg.className = 'text-sm font-medium text-emerald-500';
+        msg.textContent = 'Request sent to dureflix@gmail.com. Check inbox (or spam) to confirm if this is the first time.';
+        msg.classList.remove('hidden');
+        form.reset();
+      } catch {
+        const subject = encodeURIComponent('New Dureflix Collab Request');
+        const body = encodeURIComponent(`Name: ${name}\nLink: ${socialLink}\nMessage: ${message}`);
+        msg.className = 'text-sm font-medium text-amber-400';
+        msg.innerHTML = `Auto-send failed. <a href="mailto:${COLLAB_EMAIL}?subject=${subject}&body=${body}" class="underline">Open Gmail/Mail app</a> to send to ${COLLAB_EMAIL}.`;
+        msg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Request';
+      }
     });
 
     loadAssets();
